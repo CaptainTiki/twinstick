@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bwavespawn01"]
+
+[ext_resource type="Script" path="res://gameplay/spawner/wave_spawner.gd" id="1_spawner"]
+
+[sub_resource type="Curve3D" id="Curve3D_spawn"]
+
+[node name="WaveSpawner" type="Node3D"]
+script = ExtResource("1_spawner")
+
+[node name="SpawnPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_spawn")
+
+[node name="BetweenWaveTimer" type="Timer" parent="."]
+wait_time = 2.5
+one_shot = true

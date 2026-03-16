@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bviraldrone1"]
+
+[ext_resource type="Script" uid="uid://caoxf5f6v5440" path="res://gameplay/enemies/viral_drone/viral_drone.gd" id="1_drone"]
+[ext_resource type="Script" uid="uid://lgi6j6bv0tb2" path="res://gameplay/components/shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://dhclbodj61xnu" path="res://gameplay/components/shared/damageable_component.gd" id="3_damageable"]
+[ext_resource type="PackedScene" uid="uid://mbp00aphce54" path="res://assets/models/virus_one.glb" id="4_bhidb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drone"]
+radius = 0.3
+height = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_drone"]
+size = Vector3(0.6, 0.4, 0.6)
+
+[node name="ViralDrone" type="CharacterBody3D" unique_id=1616458350]
+collision_layer = 5
+script = ExtResource("1_drone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244398148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5201974, 0)
+shape = SubResource("CapsuleShape3D_drone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1904873298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+visible = false
+mesh = SubResource("BoxMesh_drone")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1369113282]
+script = ExtResource("2_health")
+max_hp = 60
+
+[node name="DamageableComponent" type="Node" parent="." unique_id=762184621 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_damageable")
+health_component = NodePath("../HealthComponent")
+
+[node name="virus_one" parent="." unique_id=1123818496 instance=ExtResource("4_bhidb")]

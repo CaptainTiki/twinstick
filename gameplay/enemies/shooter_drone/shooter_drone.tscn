@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bshooter01"]
+
+[ext_resource type="Script" path="res://gameplay/enemies/shooter_drone/shooter_drone.gd" id="1_shooter"]
+[ext_resource type="Script" uid="uid://lgi6j6bv0tb2" path="res://gameplay/components/shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://dhclbodj61xnu" path="res://gameplay/components/shared/damageable_component.gd" id="3_damageable"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shooter"]
+radius = 0.3
+height = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_shooter"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[node name="ShooterDrone" type="CharacterBody3D" unique_id=5001000001]
+collision_layer = 5
+script = ExtResource("1_shooter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=5001000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_shooter")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=5001000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("BoxMesh_shooter")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=5001000004]
+script = ExtResource("2_health")
+max_hp = 70
+
+[node name="DamageableComponent" type="Node" parent="." unique_id=5001000005 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_damageable")
+health_component = NodePath("../HealthComponent")

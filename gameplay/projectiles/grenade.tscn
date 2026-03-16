@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgrenade001"]
+
+[ext_resource type="Script" path="res://gameplay/projectiles/grenade.gd" id="1_grenade"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.14
+height = 0.28
+
+[node name="Grenade" type="Node3D"]
+script = ExtResource("1_grenade")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_1")

@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://df1syy8vxnxuw"]
+
+[ext_resource type="Script" uid="uid://ddakmy1wjd6mq" path="res://menus/researchmenu.gd" id="1_research"]
+[ext_resource type="PackedScene" uid="uid://breshicon1" path="res://gameplay/upgrades/research_icon.tscn" id="2_icon"]
+[ext_resource type="Script" path="res://menus/icon_layer.gd" id="3_layer"]
+
+[node name="ResearchMenu" type="Control" unique_id=931666063]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_research")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1957730680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.10, 1)
+
+[node name="IconLayer" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 1
+script = ExtResource("3_layer")
+
+[node name="CoreIcon" parent="IconLayer" instance=ExtResource("2_icon")]
+offset_left = 595.0
+offset_top = 315.0
+offset_right = 685.0
+offset_bottom = 405.0
+
+[node name="EfficientSynthesisIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 395.0
+offset_top = 195.0
+offset_right = 485.0
+offset_bottom = 285.0
+parent_icon = NodePath("../CoreIcon")
+
+[node name="PowerConduitIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 195.0
+offset_top = 75.0
+offset_right = 285.0
+offset_bottom = 165.0
+parent_icon = NodePath("../EfficientSynthesisIcon")
+
+[node name="HardenedTowerIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 795.0
+offset_top = 195.0
+offset_right = 885.0
+offset_bottom = 285.0
+parent_icon = NodePath("../CoreIcon")
+
+[node name="FortifiedWallsIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 995.0
+offset_top = 75.0
+offset_right = 1085.0
+offset_bottom = 165.0
+parent_icon = NodePath("../HardenedTowerIcon")
+
+[node name="OverclockedBarrelIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 435.0
+offset_top = 395.0
+offset_right = 525.0
+offset_bottom = 485.0
+parent_icon = NodePath("../CoreIcon")
+
+[node name="ExplosiveRoundsIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 275.0
+offset_top = 475.0
+offset_right = 365.0
+offset_bottom = 565.0
+parent_icon = NodePath("../OverclockedBarrelIcon")
+
+[node name="DepletedCoresIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 115.0
+offset_top = 555.0
+offset_right = 205.0
+offset_bottom = 645.0
+parent_icon = NodePath("../ExplosiveRoundsIcon")
+
+[node name="ReinforcedFrameIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 755.0
+offset_top = 395.0
+offset_right = 845.0
+offset_bottom = 485.0
+parent_icon = NodePath("../CoreIcon")
+
+[node name="CombatStimsIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 915.0
+offset_top = 475.0
+offset_right = 1005.0
+offset_bottom = 565.0
+parent_icon = NodePath("../ReinforcedFrameIcon")
+
+[node name="TacticalSprintIcon" parent="IconLayer" node_paths=PackedStringArray("parent_icon") instance=ExtResource("2_icon")]
+offset_left = 1075.0
+offset_top = 555.0
+offset_right = 1165.0
+offset_bottom = 645.0
+parent_icon = NodePath("../CombatStimsIcon")
+
+[node name="Header" type="MarginContainer" parent="." unique_id=96983949]
+layout_mode = 1
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="HBox" type="HBoxContainer" parent="Header" unique_id=1413393159]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Header/HBox" unique_id=529699761]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RESEARCH"
+
+[node name="WalletLabel" type="Label" parent="Header/HBox" unique_id=832827029]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BITS  0     CYCLES  0"
+horizontal_alignment = 2
+
+[node name="Footer" type="HBoxContainer" parent="." unique_id=1804901061]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="BackButton" type="Button" parent="Footer" unique_id=76347690]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="StatsButton" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Career Stats"
+
+[node name="StartButton" type="Button" parent="Footer" unique_id=1730225461]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Start New Run"
+
+[node name="HoverTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Tooltip" type="PanelContainer" parent="."]
+layout_mode = 0
+custom_minimum_size = Vector2(200, 0)
+visible = false
+
+[node name="Margin" type="MarginContainer" parent="Tooltip"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Tooltip/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="Tooltip/Margin/VBox"]
+layout_mode = 2
+
+[node name="DescLabel" type="Label" parent="Tooltip/Margin/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tooltip/Margin/VBox"]
+layout_mode = 2
+
+[connection signal="pressed" from="Footer/BackButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Footer/StatsButton" to="." method="_on_stats_pressed"]
+[connection signal="pressed" from="Footer/StartButton" to="." method="_on_start_pressed"]
+[connection signal="timeout" from="HoverTimer" to="." method="_on_hover_timer_timeout"]

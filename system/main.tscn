@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c4nknpem40sxf"]
+
+[ext_resource type="Script" uid="uid://60t3eifjwcrk" path="res://system/main.gd" id="1_gisfo"]
+[ext_resource type="PackedScene" uid="uid://bqarh66wom65i" path="res://system/ui_manager.tscn" id="2_6558x"]
+
+[node name="Main" type="Node3D" unique_id=222585733]
+script = ExtResource("1_gisfo")
+
+[node name="UIManager" parent="." unique_id=1871827835 instance=ExtResource("2_6558x")]
+
+[node name="GameRoot" type="Node3D" parent="." unique_id=230683030]

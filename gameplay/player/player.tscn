@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bplayer00001"]
+
+[ext_resource type="Script" uid="uid://dmv03pcyj3278" path="res://gameplay/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://ba06op3gy88cw" path="res://assets/models/player_avatar.glb" id="2_011tu"]
+[ext_resource type="Script" uid="uid://lgi6j6bv0tb2" path="res://gameplay/components/shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://dhclbodj61xnu" path="res://gameplay/components/shared/damageable_component.gd" id="3_damageable"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 5.0
+
+[node name="Player" type="CharacterBody3D" unique_id=1967246316]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2063693208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=638816191]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot" unique_id=198520438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="player_avatar" parent="VisualRoot" unique_id=300874608 instance=ExtResource("2_011tu")]
+transform = Transform3D(-1.8806475, 0, -0.68056214, 0, 2, 0, 0.68056214, 0, -1.8806475, 0, 0, 0)
+
+[node name="PickupDetector" type="Area3D" parent="." unique_id=812345001]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupDetector" unique_id=812345002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1327465262]
+script = ExtResource("2_health")
+
+[node name="DamageableComponent" type="Node" parent="." unique_id=1071642630 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_damageable")
+health_component = NodePath("../HealthComponent")

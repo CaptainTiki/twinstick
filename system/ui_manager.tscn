@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqarh66wom65i"]
+
+[ext_resource type="PackedScene" uid="uid://eluf2h1c42l8" path="res://system/menu_manager.tscn" id="1_sxxcq"]
+[ext_resource type="PackedScene" uid="uid://b13vw0xbv25pr" path="res://gameplay/ui/hud.tscn" id="2_ur08c"]
+
+[node name="UIManager" type="CanvasLayer" unique_id=1871827835]
+
+[node name="MenuManager" parent="." unique_id=1904519391 instance=ExtResource("1_sxxcq")]
+
+[node name="HUD" parent="." unique_id=994418013 instance=ExtResource("2_ur08c")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

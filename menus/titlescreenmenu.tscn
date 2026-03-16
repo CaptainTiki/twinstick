@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b85clu14f2m53"]
+
+[ext_resource type="Script" uid="uid://cu31afghwtk62" path="res://menus/titlescreenmenu.gd" id="1_tnias"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tnias"]
+font_size = 32
+
+[node name="TitleScreen" type="Control" unique_id=1241175738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tnias")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1824653934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1613855385]
+layout_mode = 2
+alignment = 1
+
+[node name="GameTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=945537803]
+layout_mode = 2
+text = "SIGNAL ZERO"
+label_settings = SubResource("LabelSettings_tnias")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer" unique_id=54266213]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="PressAnyKey" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2067794725]
+layout_mode = 2
+text = "Press Any Key"
+horizontal_alignment = 1
+
+[node name="AutoCloseTimer" type="Timer" parent="." unique_id=1908561806]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="AutoCloseTimer" to="." method="_on_auto_close_timer_timeout"]

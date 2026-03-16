@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid="uid://cstatsmenu01"]
+
+[ext_resource type="Script" path="res://menus/stats_menu.gd" id="1_statsmenu"]
+
+[node name="StatsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_statsmenu")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.10, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -300.0
+offset_right = 280.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "CAREER STATS"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="RunsLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Runs Completed     0"
+
+[node name="TimeLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Time Played        0m 0s"
+
+[node name="BestWaveLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Best Wave          0"
+
+[node name="WavesLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Waves Cleared      0"
+
+[node name="KillsLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Enemies Killed     0"
+
+[node name="DmgDealtLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Damage Dealt       0"
+
+[node name="DmgTakenLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Damage Taken       0"
+
+[node name="TowerDmgLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Tower Damage       0"
+
+[node name="TowersLostLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Towers Lost        0"
+
+[node name="BitsLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Bits Earned        0"
+
+[node name="CyclesLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Cycles Earned      0"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="BackBtn" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="Panel/Margin/VBox/BackBtn" to="." method="_on_back_pressed"]

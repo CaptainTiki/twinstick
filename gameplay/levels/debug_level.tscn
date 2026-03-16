@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://tcte0dyruoy6"]
+
+[ext_resource type="Script" uid="uid://cvrtxlyqbrshn" path="res://gameplay/levels/level.gd" id="1_6mttl"]
+[ext_resource type="PackedScene" uid="uid://bplayer00001" path="res://gameplay/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bfollowcam01" path="res://gameplay/player/follow_camera.tscn" id="3_followcam"]
+[ext_resource type="PackedScene" uid="uid://btower00001" path="res://gameplay/tower/tower.tscn" id="5_tower"]
+[ext_resource type="PackedScene" uid="uid://bwavespawn01" path="res://gameplay/spawner/wave_spawner.tscn" id="6_spawner"]
+[ext_resource type="Script" uid="uid://cel8st5t6klqa" path="res://gameplay/spawner/enemy_entry.gd" id="7_enemyentry"]
+[ext_resource type="PackedScene" uid="uid://bviraldrone1" path="res://gameplay/enemies/viral_drone/viral_drone.tscn" id="8_viraldrone"]
+[ext_resource type="PackedScene" uid="uid://bvolatile01" path="res://gameplay/enemies/volatile_drone/volatile_drone.tscn" id="9_volatile"]
+[ext_resource type="PackedScene" uid="uid://bshooter01" path="res://gameplay/enemies/shooter_drone/shooter_drone.tscn" id="10_shooter"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_so80d"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_gpfku"]
+sky_material = SubResource("ProceduralSkyMaterial_so80d")
+
+[sub_resource type="Environment" id="Environment_ihhpb"]
+background_mode = 2
+sky = SubResource("Sky_gpfku")
+tonemap_mode = 2
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v50d1"]
+albedo_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b78gq"]
+material = SubResource("StandardMaterial3D_v50d1")
+size = Vector2(50, 50)
+
+[sub_resource type="Resource" id="EnemyEntry_viral"]
+script = ExtResource("7_enemyentry")
+scene = ExtResource("8_viraldrone")
+
+[sub_resource type="Resource" id="EnemyEntry_volatile"]
+script = ExtResource("7_enemyentry")
+scene = ExtResource("9_volatile")
+cost = 2.0
+weight = 0.7
+
+[sub_resource type="Resource" id="EnemyEntry_shooter"]
+script = ExtResource("7_enemyentry")
+scene = ExtResource("10_shooter")
+cost = 3.0
+weight = 0.5
+
+[sub_resource type="Curve3D" id="Curve3D_iognd"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -23.748856, 1, -23.699768, 0, 0, 0, 0, 0, 0, -23.608513, 1, 24.638567, 0, 0, 0, 0, 0, 0, 23.694403, 1, 24.677698, 0, 0, 0, 0, 0, 0, 23.816204, 1, -23.933182),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="DebugLevel" type="Node3D" unique_id=626729640]
+script = ExtResource("1_6mttl")
+
+[node name="Player" parent="." unique_id=1045037539 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+
+[node name="FollowCamera" parent="." unique_id=1887700225 instance=ExtResource("3_followcam")]
+
+[node name="Environment" type="Node3D" parent="." unique_id=1152132536]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1380759614]
+environment = SubResource("Environment_ihhpb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=2010395514]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Geometry" type="Node3D" parent="." unique_id=894754499]
+
+[node name="Ground" type="StaticBody3D" parent="Geometry" unique_id=926646036]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Ground" unique_id=210334631]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry" unique_id=1199116561]
+mesh = SubResource("PlaneMesh_b78gq")
+
+[node name="Tower" parent="." unique_id=934113222 instance=ExtResource("5_tower")]
+
+[node name="WaveSpawner" parent="." unique_id=1227342232 instance=ExtResource("6_spawner")]
+enemy_entries = Array[ExtResource("7_enemyentry")]([SubResource("EnemyEntry_viral"), SubResource("EnemyEntry_volatile"), SubResource("EnemyEntry_shooter")])
+budget_scale_per_wave = 5.0
+
+[node name="SpawnPath" parent="WaveSpawner" index="0"]
+curve = SubResource("Curve3D_iognd")
+
+[editable path="WaveSpawner"]
